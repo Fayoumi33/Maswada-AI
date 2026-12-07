@@ -13,7 +13,7 @@ export const config = {
   },
   sqlitePath: process.env.SQLITE_PATH || path.join(__dirname, '../../data/maswada.db'),
   openai: {
-    apiKey: process.env.OPENAI_API_KEY || '',
+    apiKey: process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY || '',
     organization: process.env.OPENAI_ORGANIZATION_ID || '',
     model: process.env.OPENAI_MODEL || 'gpt-5-mini',
   },

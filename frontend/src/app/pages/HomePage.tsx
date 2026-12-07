@@ -1,91 +1,70 @@
-import { ArrowUpRight, Sparkles } from "lucide-react"
-
-import { GlassCard } from "@/components/common/GlassCard"
-import { Button } from "@/components/ui/button"
-
-const typography = [
-  { label: "Display", className: "text-4xl md:text-5xl font-semibold" },
-  { label: "Heading", className: "text-2xl md:text-3xl font-semibold" },
-  { label: "Title", className: "text-xl font-semibold" },
-  { label: "Body", className: "text-base text-muted-foreground" },
-  { label: "Caption", className: "text-sm text-muted-foreground" },
-]
-
-const spacing = [
-  "Section spacing: `py-12` or `py-16`",
-  "Card padding: `p-6` or `p-8`",
-  "Grid gap: `gap-4` or `gap-6`",
-  "Stacked spacing: `space-y-4` to `space-y-8`",
-]
+import { GlassCard } from "@/components/common/GlassCard";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import type { Note } from "@/types";
+import { Plus, Search } from "lucide-react";
+import { useEffect, useState } from "react";
+import useNotesApi from "@/hooks/useNotesApi";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 
 export function HomePage() {
+  const { getAllNotes , createNote } = useNotesApi();
+  const [notes, setNotes] = useState<Note[]>([]);
+  const navigate = useNavigate();
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const fetchedNotes = await getAllNotes();
+        setNotes(fetchedNotes);
+      } catch (error) {
+        console.error(error);
+        toast.error(error instanceof Error ? error.message : "Failed to load notes");
+      }
+    };
+    fetchData();
+  }, [getAllNotes]);
+
+  async function handleCreateNote() {
+    try {
+      const note = await createNote({
+        title: "New Note",
+        content: "",
+      });
+      navigate(`/notes/${note.id}`);
+    } catch (error) {
+      console.error(error);
+      toast.error(error instanceof Error ? error.message : "Failed to create note");
+    }
+  }
+
+async function handleNoteClick(noteId: string) {
+    navigate(`/notes/${noteId}`);
+  }
+
   return (
     <div className="space-y-12">
       {/* Hero card */}
-      <GlassCard className="px-6 py-10 sm:px-10">
-        <div className="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-muted-foreground">
-          <Sparkles className="h-4 w-4" />
-          Design System
+      <GlassCard className=" flex flex-col px-4 py-6 gap-4">
+        <div className="flex items-center justify-between">
+          <h1 className="text-2xl font-bold"> My Notes</h1>
+          {/* Create note button */}
+          <Button onClick={() => handleCreateNote()}> <Plus /> Create Note </Button>
         </div>
-        <h1 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
-          A calm, glass-forward interface for Maswada AI
-        </h1>
-        <p className="mt-4 max-w-2xl text-base text-muted-foreground">
-          This scaffold sets the foundation for an elegant, monochrome product
-          experience. Glass panels, refined spacing, and soft borders keep the
-          focus on content while staying future-ready for AI workflows.
-        </p>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <Button variant="outline" size="default" className="gap-2">
-            Explore surfaces
-            <ArrowUpRight className="h-4 w-4" />
-          </Button>
-          <span className="text-xs text-muted-foreground">
-            Minimal palette • Soft blur • Subtle elevation
-          </span>
+        {/* Search input */}
+        <div className="relative">
+          <Search className="absolute left-2 top-2.5 muted-foreground h-4 w-4" />
+          <Input placeholder="Search notes" className="pl-8"></Input>
+        </div>
+        {/* notes box */}
+        <div className="grid grid-cols-1 gap-4">
+          {notes.map((note) => (
+            <GlassCard onClick={() => handleNoteClick(note.id)} key={note.id} className="p-4 cursor-pointer hover:scale-105 transition-transform">
+              <h2 className="text-lg font-semibold">{note.title}</h2>
+            </GlassCard>
+          ))}
         </div>
       </GlassCard>
-
-      {/* Feature cards */}
-      <section className="grid gap-6 md:grid-cols-3">
-        {["Glass panels", "Soft borders", "Mono palette"].map((item) => (
-          <GlassCard key={item} className="p-6">
-            <p className="text-sm font-semibold">{item}</p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Use the <code className="rounded bg-black/5 px-1 py-0.5 text-xs">glass</code>,{" "}
-              <code className="rounded bg-black/5 px-1 py-0.5 text-xs">glass-card</code>, and{" "}
-              <code className="rounded bg-black/5 px-1 py-0.5 text-xs">glass-border</code> utilities to
-              keep surfaces consistent across the UI.
-            </p>
-          </GlassCard>
-        ))}
-      </section>
-
-      {/* Documentation cards */}
-      <section className="grid gap-6 lg:grid-cols-2">
-        <GlassCard className="p-6">
-          <h2 className="text-xl font-semibold">Typography</h2>
-          <div className="mt-4 space-y-3">
-            {typography.map((item) => (
-              <div key={item.label} className="flex items-baseline gap-3">
-                <span className="w-20 text-xs uppercase tracking-wide text-muted-foreground">
-                  {item.label}
-                </span>
-                <span className={item.className}>Maswada AI</span>
-              </div>
-            ))}
-          </div>
-        </GlassCard>
-
-        <GlassCard className="p-6">
-          <h2 className="text-xl font-semibold">Spacing system</h2>
-          <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-            {spacing.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </GlassCard>
-      </section>
     </div>
-  )
+  );
 }
