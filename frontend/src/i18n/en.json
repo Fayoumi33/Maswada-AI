@@ -1,0 +1,49 @@
+{
+    "title": "My Smart Notes",
+
+    "header.tagline": "Smart Notes with AI",
+    "header.switchToEnglish": "English",
+    "header.switchToArabic": "العربية",
+
+    "home.title": "My Notes",
+    "home.createNote": "Create Note",
+    "home.searchPlaceholder": "Search notes",
+    "home.newNoteTitle": "New Note",
+    "home.loadError": "Failed to load notes",
+    "home.createError": "Failed to create note",
+    "home.noResults": "No notes found",
+
+    "notFound.title": "This page drifted away",
+    "notFound.description": "The route you are looking for does not exist yet.",
+    "notFound.backHome": "Back to home",
+
+    "noteDetail.loading": "Loading....",
+    "noteDetail.back": "Back",
+    "noteDetail.deleteTitle": "Delete Note",
+    "noteDetail.deleteDescription": "This will permanently delete the note.",
+    "noteDetail.translate": "Translate",
+    "noteDetail.summarize": "Summarize",
+    "noteDetail.changeTone": "Change Tone",
+    "noteDetail.tone.comedy": "Comedy",
+    "noteDetail.tone.formal": "Formal",
+    "noteDetail.tone.casual": "Casual",
+    "noteDetail.titlePlaceholder": "Note title...",
+    "noteDetail.contentPlaceholder": "Enter note details...",
+    "noteDetail.deleteSuccess": "Note deleted successfully!",
+    "noteDetail.translateSuccess": "Note translated successfully!",
+    "noteDetail.translateError": "Failed to translate note. Please try again.",
+    "noteDetail.summarizeSuccess": "Note summarized successfully",
+    "noteDetail.summarizeError": "Failed to summarize note. Please try again.",
+    "noteDetail.rewriteSuccess": "Note rewritten successfully",
+
+    "deleteDialog.cancel": "Cancel",
+    "deleteDialog.confirm": "Confirm",
+    "deleteDialog.deleteButton": "Delete",
+
+    "autoSave.saving": "Saving...",
+    "autoSave.saved": "Saved successfully",
+    "autoSave.unsaved": "Unsaved changes",
+
+    "footer.rights": "All rights reserved, ealfayou",
+    "footer.copyright": "© {year} My Smart Notes"
+}

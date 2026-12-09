@@ -26,11 +26,12 @@ class OpenAiService {
       messages: [
         {
           role: "system",
-          content: `You are a helpful assistant that summarizes text concisely. Always respond in the same language as the input text.`,
+          content: `You are a helpful assistant that summarizes text concisely. Always respond in the same language as the input text.
+Output ONLY the summary itself. Do not add any introduction, preface, title, or closing remarks (e.g. never start with "Here is a summary").`,
         },
         {
           role: "user",
-          content: `Please summarize the following text:\n\n${text}`,
+          content: text,
         },
       ],
       max_completion_tokens: 500,
@@ -57,11 +58,12 @@ class OpenAiService {
       messages: [
         {
           role: "system",
-          content: `You are a helpful assistant that rewrites text. ${modeInstructions[mode]} Always respond in the same language as the input text.`,
+          content: `You are a helpful assistant that rewrites text. ${modeInstructions[mode]} Always respond in the same language as the input text.
+Output ONLY the rewritten text itself. Do not add any introduction, preface, explanation, or closing remarks (e.g. never start with "Here is a rewritten version").`,
         },
         {
           role: "user",
-          content: `Please rewrite the following text:\n\n${text}`,
+          content: text,
         },
       ],
       max_completion_tokens: 1000,

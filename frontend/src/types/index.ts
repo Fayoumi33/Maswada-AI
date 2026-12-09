@@ -36,4 +36,16 @@ export type CreateSummarizeResponseDTO = {
     result : string;
 }
 
+export type RewriteMode = 'comedy' | 'formal' | 'casual'
+
+export type CreateReWriteDTO = {
+    noteId?: string;
+    text?: string;
+    mode: RewriteMode
+}
+
+export type CreateRewriteResponseDTO = {
+    result : string;
+}
+
 export type AutoSaveStatus = "initial" | "saving" | "saved" | "unsaved";

@@ -1,0 +1,49 @@
+{
+    "title": "ملاحظاتي الذكية",
+
+    "header.tagline": "ملاحظات ذكية بالذكاء الاصطناعي",
+    "header.switchToEnglish": "English",
+    "header.switchToArabic": "العربية",
+
+    "home.title": "ملاحظاتي",
+    "home.createNote": "إنشاء ملاحظة",
+    "home.searchPlaceholder": "البحث في الملاحظات",
+    "home.newNoteTitle": "ملاحظة جديدة",
+    "home.loadError": "فشل تحميل الملاحظات",
+    "home.createError": "فشل إنشاء الملاحظة",
+    "home.noResults": "لا توجد ملاحظات",
+
+    "notFound.title": "هذه الصفحة غير موجودة",
+    "notFound.description": "المسار الذي تبحث عنه غير موجود.",
+    "notFound.backHome": "العودة إلى الصفحة الرئيسية",
+
+    "noteDetail.loading": "جارٍ التحميل....",
+    "noteDetail.back": "رجوع",
+    "noteDetail.deleteTitle": "حذف الملاحظة",
+    "noteDetail.deleteDescription": "سيتم حذف هذه الملاحظة بشكل نهائي.",
+    "noteDetail.translate": "ترجمة",
+    "noteDetail.summarize": "تلخيص",
+    "noteDetail.changeTone": "تغيير النمط",
+    "noteDetail.tone.comedy": "فكاهي",
+    "noteDetail.tone.formal": "رسمي",
+    "noteDetail.tone.casual": "غير رسمي",
+    "noteDetail.titlePlaceholder": "عنوان الملاحظة...",
+    "noteDetail.contentPlaceholder": "أدخل تفاصيل الملاحظة...",
+    "noteDetail.deleteSuccess": "تم حذف الملاحظة بنجاح!",
+    "noteDetail.translateSuccess": "تمت ترجمة الملاحظة بنجاح!",
+    "noteDetail.translateError": "فشلت ترجمة الملاحظة. حاول مرة أخرى.",
+    "noteDetail.summarizeSuccess": "تم تلخيص الملاحظة بنجاح",
+    "noteDetail.summarizeError": "فشل تلخيص الملاحظة. حاول مرة أخرى.",
+    "noteDetail.rewriteSuccess": "تمت إعادة كتابة الملاحظة بنجاح",
+
+    "deleteDialog.cancel": "إلغاء",
+    "deleteDialog.confirm": "تأكيد",
+    "deleteDialog.deleteButton": "حذف",
+
+    "autoSave.saving": "جارٍ الحفظ...",
+    "autoSave.saved": "تم الحفظ بنجاح",
+    "autoSave.unsaved": "تغييرات غير محفوظة",
+
+    "footer.rights": "جميع الحقوق محفوظة، ealfayou",
+    "footer.copyright": "© {year} ملاحظاتي الذكية"
+}

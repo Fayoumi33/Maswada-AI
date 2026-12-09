@@ -1,4 +1,5 @@
 import { Trash2Icon } from "lucide-react";
+import { FormattedMessage, useIntl } from "react-intl";
 
 import {
 AlertDialog,
@@ -22,12 +23,14 @@ import { Button } from "../ui/button";
         ButtonText?: string;
     };
 
-export function DeleteDialog({ handleDelete, title, description, ButtonText="Delete" }: DeleteDialogProps) {
+export function DeleteDialog({ handleDelete, title, description, ButtonText }: DeleteDialogProps) {
+const intl = useIntl();
+const resolvedButtonText = ButtonText ?? intl.formatMessage({ id: "deleteDialog.deleteButton", defaultMessage: "Delete" });
 return (
     <AlertDialog>
     <AlertDialogTrigger asChild>
         <Button variant="destructive" className="cursor-pointer" >
-            <Trash2Icon className="size-4" /> {ButtonText}
+            <Trash2Icon className="size-4" /> {resolvedButtonText}
         </Button>
     </AlertDialogTrigger>
     <AlertDialogContent size="sm">
@@ -41,9 +44,11 @@ return (
         </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-        <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+        <AlertDialogCancel variant="outline">
+            <FormattedMessage id="deleteDialog.cancel" defaultMessage="Cancel" />
+        </AlertDialogCancel>
         <AlertDialogAction variant="destructive" onClick={handleDelete}>
-            Confirm
+            <FormattedMessage id="deleteDialog.confirm" defaultMessage="Confirm" />
         </AlertDialogAction>
         </AlertDialogFooter>
     </AlertDialogContent>

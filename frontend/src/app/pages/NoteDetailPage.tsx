@@ -1,24 +1,34 @@
 import { GlassCard } from "@/components/common/GlassCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeft, Languages, FileTextSparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Languages, FileTextSparkles , Pencil } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Textarea } from "@/components/ui/textarea";
 import useNotesApi from "@/hooks/useNotesApi";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { Note } from "@/types";
+import type { Note, RewriteMode } from "@/types";
 import { toast } from "sonner";
 import { DeleteDialog } from "@/components/common/DeleteDialog";
 import AutoSaveIndicator from "@/components/note/AutoSaveIndicator";
 import useAutoSave from "@/hooks/useAutoSave";
 import useAiFeaturesAPI from "@/hooks/useAiFeaturesAPI";
 import { detectTextDirection } from "@/lib/utils";
-
+import {
+DropdownMenu,
+DropdownMenuContent,
+DropdownMenuGroup,
+DropdownMenuItem,
+DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { FormattedMessage, useIntl } from "react-intl";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function NoteDetailPage() {
+    const intl = useIntl();
+    const { isRTL, locale } = useLanguage();
     const navigate = useNavigate();
     const { getNoteByID , updateNote , deleteNote } = useNotesApi();
-    const {translate , summarize} = useAiFeaturesAPI();
+    const {translate , summarize , rewrite} = useAiFeaturesAPI();
     const {id} = useParams()
     const [note, setNote] = useState<Note | null>(null);
     const [isLoading, setIsLoading] = useState(true);
@@ -85,9 +95,9 @@ export default function NoteDetailPage() {
         }
         const success = await deleteNote(note.id);
         if (success) {
-            navigate("/");
+            navigate(`/${locale}`);
         }
-        toast.success("Note deleted successfully!");
+        toast.success(intl.formatMessage({ id: "noteDetail.deleteSuccess", defaultMessage: "Note deleted successfully!" }));
     }
 
     const handleTranslate = async () => {
@@ -99,10 +109,10 @@ export default function NoteDetailPage() {
             setNote(prev => prev ? { ...prev, content: result } : null);
             setuserEdited(true);
             setAutoSaveStatus("unsaved");
-            toast.success("Note translated successfully!");
+            toast.success(intl.formatMessage({ id: "noteDetail.translateSuccess", defaultMessage: "Note translated successfully!" }));
             return
         }
-        toast.error("Failed to translate note. Please try again.");
+        toast.error(intl.formatMessage({ id: "noteDetail.translateError", defaultMessage: "Failed to translate note. Please try again." }));
     }
 
     const handleSummarize= async () => {
@@ -112,14 +122,26 @@ export default function NoteDetailPage() {
             setNote(prev => prev ? {...prev , content: result} : null)
             setuserEdited(true)
             setAutoSaveStatus("unsaved")
-            toast.success("Note summarized successfully")
+            toast.success(intl.formatMessage({ id: "noteDetail.summarizeSuccess", defaultMessage: "Note summarized successfully" }));
             return
         }
-        toast.error("Failed to summarize note. Please try again.");
+        toast.error(intl.formatMessage({ id: "noteDetail.summarizeError", defaultMessage: "Failed to summarize note. Please try again." }));
+    }
+
+    const handleRewrite = async (mode: RewriteMode) => {
+        if(!note) return
+        const result = await rewrite({noteId : note.id , mode})
+        if (result){
+            setNote(prev => prev ? {...prev , content: result} : null)
+            setuserEdited(true)
+            setAutoSaveStatus("unsaved")
+            toast.success(intl.formatMessage({ id: "noteDetail.rewriteSuccess", defaultMessage: "Note rewritten successfully" }));
+            return
+        }
     }
 
     if (isLoading && !note) {
-        return <div>Loading....</div>;
+        return <div><FormattedMessage id="noteDetail.loading" defaultMessage="Loading...." /></div>;
     }
 
 
@@ -128,22 +150,35 @@ export default function NoteDetailPage() {
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                 <Button className="cursor-pointer " onClick={handleBack}>
-                    <ArrowLeft /> Back
+                    {isRTL ? <ArrowRight /> : <ArrowLeft />} <FormattedMessage id="noteDetail.back" defaultMessage="Back" />
                 </Button>
                 <AutoSaveIndicator autoSaveStatus={autoSaveStatus} />
                 </div>
-                <DeleteDialog handleDelete={handleDelete} 
-                title="Delete Note" 
-                description="This will permanently delete the note." />
+                <DeleteDialog handleDelete={handleDelete}
+                title={intl.formatMessage({ id: "noteDetail.deleteTitle", defaultMessage: "Delete Note" })}
+                description={intl.formatMessage({ id: "noteDetail.deleteDescription", defaultMessage: "This will permanently delete the note." })} />
             </div>
             <div className=" flex items-center gap-4 ">
-                <Button onClick={handleTranslate}> <Languages /> Translate </Button>
-                <Button onClick={handleSummarize}> <FileTextSparkles /> Summarize</Button>
-            </div>
+                <Button onClick={handleTranslate}> <Languages /> <FormattedMessage id="noteDetail.translate" defaultMessage="Translate" /> </Button>
+                <Button onClick={handleSummarize}> <FileTextSparkles /> <FormattedMessage id="noteDetail.summarize" defaultMessage="Summarize" /></Button>
+                <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+        <Button> <Pencil/> <FormattedMessage id="noteDetail.changeTone" defaultMessage="Change Tone" /> </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuGroup>
+                <DropdownMenuContent>
+            <DropdownMenuItem onClick={()=> handleRewrite('comedy')}><FormattedMessage id="noteDetail.tone.comedy" defaultMessage="Comedy" /></DropdownMenuItem>
+            <DropdownMenuItem onClick={()=> handleRewrite('formal')}><FormattedMessage id="noteDetail.tone.formal" defaultMessage="Formal" /></DropdownMenuItem>
+            <DropdownMenuItem onClick={()=> handleRewrite('casual')}><FormattedMessage id="noteDetail.tone.casual" defaultMessage="Casual" /></DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenuGroup>
+            </DropdownMenu>
+        </div>
+
             <div className="flex flex-col gap-4">
-                <Input value={note?.title || ""} className="bg-transparent dark:bg-transparent border-none focus-visible:ring-0" placeholder="Note title..." 
+                <Input value={note?.title || ""} className="bg-transparent dark:bg-transparent border-none focus-visible:ring-0 text-2xl font-semibold" placeholder={intl.formatMessage({ id: "noteDetail.titlePlaceholder", defaultMessage: "Note title..." })}
                 onChange={handleTitleChange}/>
-                <Textarea dir= {textDirection} value={note?.content || ""} rows={20} className="bg-transparent dark:bg-transparent border-none focus-visible:ring-0 min-h-[400px]" placeholder="Enter note details..." 
+                <Textarea dir= {textDirection} value={note?.content || ""} rows={20} className="bg-transparent dark:bg-transparent border-none focus-visible:ring-0 min-h-[400px]" placeholder={intl.formatMessage({ id: "noteDetail.contentPlaceholder", defaultMessage: "Enter note details..." })}
                 onChange={handleContentChange}/>
             </div>
         </GlassCard>

@@ -4,9 +4,11 @@ import { useAuth } from "@clerk/react"
 import { Footer } from "@/app/layout/Footer"
 import { Header } from "@/app/layout/Header"
 import { Toaster } from "@/components/ui/sonner"
+import { useLanguage } from "@/hooks/useLanguage"
 
 export function AppLayout() {
   const { isLoaded, isSignedIn } = useAuth()
+  const { locale } = useLanguage()
 
   if (!isLoaded) {
     return (
@@ -17,7 +19,7 @@ export function AppLayout() {
   }
 
   if (!isSignedIn) {
-    return <Navigate to="/sign-in" replace />
+    return <Navigate to={`/${locale}/sign-in`} replace />
   }
 
   return (
